@@ -1,0 +1,163 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+publish_mode: simple
+
+collections:
+  - name: "site"
+    label: "Site"
+    files:
+      - name: "principal"
+        label: "Conteúdo principal"
+        file: "content/site.json"
+        format: "json"
+        fields:
+          - label: "Campanha e configurações"
+            name: "general"
+            widget: "object"
+            collapsed: false
+            fields:
+              - {label: "Título do site", name: "site_title", widget: "string"}
+              - {label: "Link oficial para apoiar", name: "campaign_url", widget: "string", required: false, hint: "Ex.: link do Vakinha/Catarse"}
+              - {label: "Meta (R$)", name: "goal", widget: "number", value_type: "int", min: 0}
+              - {label: "Valor arrecadado (R$)", name: "raised", widget: "number", value_type: "int", min: 0}
+              - {label: "Número de apoiadores", name: "supporters", widget: "number", value_type: "int", min: 0}
+              - {label: "Status da campanha", name: "campaign_status", widget: "string"}
+              - {label: "Logo", name: "logo", widget: "image"}
+          - label: "Abertura / Hero"
+            name: "hero"
+            widget: "object"
+            fields:
+              - {label: "Imagem de fundo", name: "background", widget: "image"}
+              - {label: "Linha superior", name: "eyebrow", widget: "string"}
+              - {label: "Título", name: "headline", widget: "string"}
+              - {label: "Trecho dourado do título", name: "headline_highlight", widget: "string"}
+              - {label: "Descrição", name: "description", widget: "text"}
+              - {label: "Métrica 2 — valor", name: "metric2_value", widget: "string"}
+              - {label: "Métrica 2 — legenda", name: "metric2_label", widget: "string"}
+              - {label: "Métrica 3 — valor", name: "metric3_value", widget: "string"}
+              - {label: "Métrica 3 — legenda", name: "metric3_label", widget: "string"}
+          - label: "Teaser"
+            name: "teaser"
+            widget: "object"
+            fields:
+              - {label: "Imagem de capa do vídeo", name: "poster", widget: "image"}
+              - {label: "URL do vídeo", name: "video_url", widget: "string", required: false, hint: "Use um MP4 hospedado, Vimeo/serviço compatível ou deixe vazio até o vídeo final."}
+              - {label: "Linha superior", name: "overline", widget: "string"}
+              - {label: "Título", name: "headline", widget: "string"}
+              - {label: "Trecho dourado", name: "headline_highlight", widget: "string"}
+              - {label: "Texto lateral", name: "intro", widget: "text"}
+              - {label: "Texto abaixo do vídeo", name: "after", widget: "text"}
+          - label: "Por que este filme"
+            name: "why"
+            widget: "object"
+            fields:
+              - {label: "Imagem de fundo", name: "background", widget: "image"}
+              - {label: "Título", name: "headline", widget: "string"}
+              - {label: "Trecho dourado", name: "headline_highlight", widget: "string"}
+              - {label: "Texto em destaque", name: "big", widget: "text"}
+              - {label: "Parágrafo 1", name: "p1", widget: "text"}
+              - {label: "Parágrafo 2", name: "p2", widget: "text"}
+              - {label: "Frase de impacto", name: "quote", widget: "text"}
+          - label: "Histórias"
+            name: "stories"
+            widget: "list"
+            min: 3
+            max: 3
+            summary: "{{fields.person}} — {{fields.title}}"
+            fields:
+              - {label: "Nome / episódio", name: "person", widget: "string"}
+              - {label: "Título", name: "title", widget: "string"}
+              - {label: "Descrição", name: "description", widget: "text"}
+              - {label: "Imagem", name: "image", widget: "image"}
+          - label: "Fidelidade histórica"
+            name: "fidelity"
+            widget: "object"
+            fields:
+              - {label: "Título", name: "headline", widget: "string"}
+              - {label: "Trecho dourado", name: "headline_highlight", widget: "string"}
+              - {label: "Introdução", name: "intro", widget: "text"}
+              - {label: "Foto histórica", name: "historical_image", widget: "image"}
+              - {label: "Legenda histórica", name: "historical_caption", widget: "text"}
+              - {label: "Imagem da reconstrução", name: "reconstruction_image", widget: "image"}
+              - {label: "Legenda da reconstrução", name: "reconstruction_caption", widget: "text"}
+          - label: "Como estamos fazendo"
+            name: "process"
+            widget: "object"
+            fields:
+              - {label: "Título", name: "headline", widget: "string"}
+              - {label: "Trecho dourado", name: "headline_highlight", widget: "string"}
+              - {label: "Introdução", name: "intro", widget: "text"}
+              - {label: "Imagem principal", name: "image", widget: "image"}
+              - {label: "Chamada curta", name: "callout", widget: "string"}
+              - {label: "Texto da chamada", name: "callout_text", widget: "text"}
+          - label: "O que já conseguimos fazer"
+            name: "proof"
+            widget: "object"
+            fields:
+              - {label: "Título", name: "headline", widget: "string"}
+              - {label: "Trecho dourado", name: "headline_highlight", widget: "string"}
+              - {label: "Introdução", name: "intro", widget: "text"}
+              - label: "Galeria"
+                name: "gallery"
+                widget: "list"
+                min: 3
+                max: 3
+                fields:
+                  - {label: "Imagem", name: "image", widget: "image"}
+                  - {label: "Legenda", name: "caption", widget: "string"}
+              - {label: "Chamada para apoio", name: "cta", widget: "text"}
+          - label: "Quem está por trás"
+            name: "team"
+            widget: "object"
+            fields:
+              - {label: "Título", name: "headline", widget: "string"}
+              - {label: "Trecho dourado", name: "headline_highlight", widget: "string"}
+              - {label: "Introdução", name: "intro", widget: "text"}
+              - {label: "Foto", name: "photo", widget: "image", required: false}
+              - {label: "Função", name: "role", widget: "string"}
+              - {label: "Nome", name: "name", widget: "string"}
+              - {label: "Biografia curta", name: "bio", widget: "text"}
+              - {label: "Instagram / Portfólio", name: "instagram_url", widget: "string", required: false}
+              - {label: "Tags (separadas por vírgula)", name: "tags", widget: "string"}
+          - label: "Financiamento e orçamento"
+            name: "funding"
+            widget: "object"
+            fields:
+              - {label: "Texto da meta", name: "lead", widget: "text"}
+              - {label: "Texto do orçamento", name: "budget_intro", widget: "text"}
+              - label: "Distribuição"
+                name: "budget"
+                widget: "list"
+                fields:
+                  - {label: "Categoria", name: "label", widget: "string"}
+                  - {label: "Percentual", name: "percent", widget: "number", value_type: "int", min: 0, max: 100}
+          - label: "Recompensas"
+            name: "rewards"
+            widget: "list"
+            min: 1
+            max: 5
+            fields:
+              - {label: "Valor", name: "value", widget: "string"}
+              - {label: "Nome", name: "name", widget: "string"}
+              - {label: "Descrição", name: "description", widget: "text"}
+          - label: "O primeiro passo"
+            name: "first_step"
+            widget: "object"
+            fields:
+              - {label: "Imagem de fundo", name: "background", widget: "image"}
+              - {label: "Título", name: "headline", widget: "string"}
+              - {label: "Trecho dourado", name: "headline_highlight", widget: "string"}
+              - {label: "Parágrafo 1", name: "p1", widget: "text"}
+              - {label: "Parágrafo 2", name: "p2", widget: "text"}
+          - label: "Encerramento"
+            name: "closing"
+            widget: "object"
+            fields:
+              - {label: "Linha superior", name: "line", widget: "string"}
+              - {label: "Título", name: "headline", widget: "string"}
+              - {label: "Trecho dourado", name: "headline_highlight", widget: "string"}
