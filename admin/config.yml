@@ -1,7 +1,7 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: haxestudioo/a-cobra-vai-fumar
   branch: main
-
 local_backend: true
 media_folder: "assets/uploads"
 public_folder: "/assets/uploads"
