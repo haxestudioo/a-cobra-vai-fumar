@@ -2,6 +2,7 @@ backend:
   name: github
   repo: haxestudioo/a-cobra-vai-fumar
   branch: main
+
 local_backend: true
 media_folder: "assets/uploads"
 public_folder: "/assets/uploads"
@@ -23,7 +24,8 @@ collections:
             fields:
               - {label: "Título do site", name: "site_title", widget: "string"}
               - {label: "Link oficial para apoiar", name: "campaign_url", widget: "string", required: false, hint: "Ex.: link do Vakinha/Catarse"}
-              - {label: "Meta (R$)", name: "goal", widget: "number", value_type: "int", min: 0}
+              - {label: "Meta principal (R$)", name: "goal", widget: "number", value_type: "int", min: 0}
+              - {label: "Meta estendida (R$)", name: "stretch_goal", widget: "number", value_type: "int", min: 0, default: 20000}
               - {label: "Valor arrecadado (R$)", name: "raised", widget: "number", value_type: "int", min: 0}
               - {label: "Número de apoiadores", name: "supporters", widget: "number", value_type: "int", min: 0}
               - {label: "Status da campanha", name: "campaign_status", widget: "string"}
@@ -46,7 +48,7 @@ collections:
             widget: "object"
             fields:
               - {label: "Imagem de capa do vídeo", name: "poster", widget: "image"}
-              - {label: "URL do vídeo", name: "video_url", widget: "string", required: false, hint: "Use um MP4 hospedado, Vimeo/serviço compatível ou deixe vazio até o vídeo final."}
+              - {label: "Vídeo principal (MP4/WebM)", name: "video_url", widget: "file", required: false, media_folder: "/assets/uploads", hint: "Envie um teaser otimizado para web. Para celular, prefira MP4 H.264 leve."}
               - {label: "Linha superior", name: "overline", widget: "string"}
               - {label: "Título", name: "headline", widget: "string"}
               - {label: "Trecho dourado", name: "headline_highlight", widget: "string"}
@@ -63,7 +65,17 @@ collections:
               - {label: "Parágrafo 1", name: "p1", widget: "text"}
               - {label: "Parágrafo 2", name: "p2", widget: "text"}
               - {label: "Frase de impacto", name: "quote", widget: "text"}
-          - label: "Histórias"
+          - label: "Textos da seção Histórias"
+            name: "stories_info"
+            widget: "object"
+            fields:
+              - {label: "Linha superior", name: "overline", widget: "string"}
+              - {label: "Título", name: "headline", widget: "string"}
+              - {label: "Trecho dourado", name: "headline_highlight", widget: "string"}
+              - {label: "Introdução", name: "intro", widget: "text"}
+              - {label: "Nota sobre referências e inspiração", name: "disclaimer", widget: "text"}
+              - {label: "Frase abaixo dos cards", name: "note", widget: "text"}
+          - label: "Histórias / referências"
             name: "stories"
             widget: "list"
             min: 3
@@ -95,6 +107,8 @@ collections:
               - {label: "Imagem principal", name: "image", widget: "image"}
               - {label: "Chamada curta", name: "callout", widget: "string"}
               - {label: "Texto da chamada", name: "callout_text", widget: "text"}
+              - {label: "Título — produção híbrida", name: "hybrid_title", widget: "string"}
+              - {label: "Texto — cenas gravadas + IA/CGI", name: "hybrid_text", widget: "text"}
           - label: "O que já conseguimos fazer"
             name: "proof"
             widget: "object"
@@ -130,6 +144,10 @@ collections:
             fields:
               - {label: "Texto da meta", name: "lead", widget: "text"}
               - {label: "Texto do orçamento", name: "budget_intro", widget: "text"}
+              - {label: "Meta estendida (R$)", name: "stretch_goal", widget: "number", value_type: "int", min: 0, default: 20000}
+              - {label: "Título da meta estendida", name: "stretch_title", widget: "string"}
+              - {label: "Explicação da meta estendida", name: "stretch_text", widget: "text"}
+              - {label: "Uso resumido da meta estendida", name: "stretch_use", widget: "string"}
               - label: "Distribuição"
                 name: "budget"
                 widget: "list"
